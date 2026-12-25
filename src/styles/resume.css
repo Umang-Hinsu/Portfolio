@@ -1,0 +1,257 @@
+.resume-page {
+  padding-block: clamp(42px, 5vw, 78px) clamp(56px, 7vw, 98px);
+  color: var(--muted);
+}
+.resume-heading,
+.resume-download,
+.pdf-tools,
+.pdf-tools > div,
+.pdf-tools :is(a, button) {
+  display: flex;
+  align-items: center;
+}
+.resume-heading {
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(30px, 4vw, 52px);
+}
+.resume-heading h1 {
+  font: 400 clamp(36px, 4vw, 54px)/1.4 var(--display);
+  letter-spacing: -0.035em;
+  margin: 0 0 0.22em;
+  color: var(--ink);
+}
+.resume-heading p {
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.7;
+}
+.resume-download {
+  gap: 10px;
+  flex: none;
+  padding: 13px 19px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 550;
+  transition: background 0.2s;
+}
+.resume-download:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.resume-download svg {
+  transition: translate 0.2s;
+}
+.resume-state,
+.pdf-frame {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--nav) 55%, var(--bg));
+  animation: resume-in 0.45s ease-out;
+}
+@keyframes resume-in {
+  from {
+    opacity: 0;
+  }
+}
+.resume-state {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 18px;
+  text-align: center;
+  min-height: clamp(240px, 39vh, 420px);
+  padding: 20px;
+  background: radial-gradient(ellipse at center, var(--glow), transparent 68%);
+}
+.resume-state svg {
+  color: var(--light);
+}
+.pdf-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.pdf-frame[data-expanded="true"] {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  border-radius: 0;
+  background: var(--bg);
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+body:has(.pdf-frame[data-expanded="true"]) {
+  overflow: hidden;
+}
+.pdf-tools {
+  background: var(--nav);
+  border-bottom: 1px solid var(--line);
+  border-radius: inherit;
+  gap: 12px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 8px 14px;
+  color: var(--ink);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  z-index: 1;
+}
+.pdf-file {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+.pdf-tools :is(a, button) {
+  position: relative;
+  justify-content: center;
+  border-radius: 6px;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  transition:
+    background 0.18s,
+    color 0.18s;
+}
+.pdf-tools svg {
+  width: 19px;
+}
+.pdf-tools button:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+.pdf-tools > div span {
+  text-align: center;
+  min-width: 48px;
+}
+.pdf-tools :is(a, button):after {
+  content: attr(aria-label);
+  position: absolute;
+  top: calc(100% + 5px);
+  background: var(--glow);
+  color: var(--ink);
+  padding: 6px 10px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  border-radius: 5px;
+  font-size: 13px;
+}
+.pdf-tools > div > :first-child:after {
+  left: 0;
+}
+.pdf-tools > div > :last-child:after {
+  right: 0;
+}
+.pdf-tools :is(a, button):focus-visible:after {
+  opacity: 1;
+}
+.pdf-tools :is(a, button):focus-visible {
+  background: var(--glow);
+}
+@media (hover: hover) {
+  .resume-download[href]:hover {
+    color: var(--ink);
+    background: color-mix(in srgb, var(--accent) 80%, var(--light));
+  }
+  .resume-download[href]:hover svg {
+    translate: 0 2px;
+  }
+  .pdf-tools :is(a, button:enabled):hover {
+    background: var(--glow);
+    color: var(--spark);
+  }
+  .pdf-tools :is(a, button:enabled):hover:after {
+    opacity: 1;
+  }
+}
+.pdf-scroll {
+  scrollbar-gutter: stable;
+  height: 76dvh;
+  overflow: auto;
+  padding: clamp(8px, 2vw, 24px);
+  min-height: 0;
+  scrollbar-color: var(--accent) var(--nav);
+}
+.pdf-scroll:focus-visible {
+  outline-offset: -3px;
+}
+.pdf-frame[data-expanded="true"] .pdf-scroll {
+  flex: 1;
+}
+.pdf-scroll .react-pdf__Page {
+  width: max-content;
+  margin-inline: auto;
+}
+.pdf-scroll p {
+  text-align: center;
+  padding: 2rem 0;
+}
+.pdf-progress {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  background: var(--nav);
+  color: var(--spark);
+  border-radius: 6px;
+  padding: 10px 15px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+@media (max-width: 900px) {
+  .pdf-tools {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px;
+    padding: 6px 10px;
+  }
+  .pdf-actions {
+    grid-area: 1/2;
+    justify-self: end;
+  }
+}
+@media (max-width: 767px) {
+  .resume-heading {
+    flex-direction: column;
+    align-items: start;
+  }
+  .pdf-scroll {
+    height: 65dvh;
+  }
+}
+@media (max-width: 420px) {
+  .pdf-tools {
+    grid-template-columns: 1fr 1fr;
+    padding: 4px;
+    gap: 0;
+    font-size: 12px;
+  }
+  .pdf-file {
+    padding-left: 5px;
+  }
+  .pdf-tools > div span {
+    min-width: 34px;
+  }
+  .pdf-tools > div:nth-child(3) {
+    justify-self: end;
+  }
+  .pdf-tools :is(a, button) {
+    width: clamp(32px, 10vw, 42px);
+  }
+  .pdf-tools :is(a, button):after {
+    font-size: 11px;
+    padding: 5px;
+  }
+  .pdf-tools .pdf-actions button:after {
+    left: auto;
+    right: 0;
+  }
+  .pdf-tools .pdf-actions a:after {
+    right: 0;
+  }
+}

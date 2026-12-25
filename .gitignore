@@ -1,0 +1,6 @@
+node_modules
+dist
+test-results
+*.local
+screens/
+.vercel/

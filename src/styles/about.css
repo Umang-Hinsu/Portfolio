@@ -1,0 +1,296 @@
+.about {
+  --section-space: clamp(72px, 9vw, 120px);
+  --column: 29%;
+  padding-block: clamp(60px, 8vw, 120px) 64px;
+}
+.about h1,
+.about h2,
+.about h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.38;
+  margin: 0;
+}
+.about h1 {
+  font-size: clamp(40px, 3.8vw, 51px);
+  position: relative;
+  isolation: isolate;
+}
+.about h1:before,
+.orbit:before {
+  content: "";
+  position: absolute;
+  inset: -160% -12%;
+  background: radial-gradient(closest-side, var(--glow), transparent);
+  z-index: -1;
+  opacity: 0.6;
+}
+.about h2 {
+  font-size: clamp(30px, 3.1vw, 42px);
+}
+.about h3 {
+  font-size: clamp(19px, 1.7vw, 24px);
+}
+.about section + section {
+  margin-top: var(--section-space);
+}
+.story,
+.education,
+.skill-row {
+  display: grid;
+  grid-template-columns: var(--column) 1fr;
+  align-items: start;
+}
+.story p,
+.study {
+  color: var(--muted);
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.8;
+}
+.story p:first-child {
+  font: 400 clamp(21px, 1.85vw, 27px)/1.65 var(--display);
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.story p + p {
+  margin-top: 1.25em;
+}
+.study {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  position: relative;
+  padding: 16px 0 16px 32px;
+  border-left: 1px solid var(--accent);
+}
+.study:before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 29px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--light);
+  box-shadow: 0 0 18px var(--accent);
+}
+.study span {
+  color: var(--light);
+  font-size: 0.88em;
+}
+.study h3,
+.study div:first-child p {
+  color: var(--ink);
+  font-family: var(--display);
+}
+.education h2 {
+  padding-top: 8px;
+}
+.skills h2 {
+  margin-bottom: 36px;
+}
+.skill-row {
+  padding: 26px 0;
+  border-top: 1px solid var(--line);
+}
+.skill-row h3 {
+  font-size: clamp(18px, 1.5vw, 21px);
+}
+.skill-row ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 30px;
+}
+.skill-row li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  transition: color 0.25s;
+}
+.skill-row svg {
+  font-size: 25px;
+  transition: transform 0.25s;
+}
+.skill-row li:hover {
+  color: var(--ink);
+}
+.skill-row li:hover svg {
+  transform: translateY(-3px);
+}
+.orbit {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  width: min(92%, 820px);
+  aspect-ratio: 2.15;
+  margin: clamp(24px, 4vw, 56px) auto 0;
+}
+.orbit:before {
+  inset: 0 20%;
+  opacity: 1;
+}
+.orbit-scene,
+.static-rings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.static-rings ellipse {
+  fill: none;
+  stroke: var(--light);
+  stroke-opacity: 0.42;
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+.orbit .brand,
+.orbit-name,
+.orbit [data-orbit-icon] {
+  position: absolute;
+  translate: -50% -50%;
+}
+.orbit .brand {
+  width: 12%;
+  top: 50%;
+  left: 50%;
+}
+.orbit button {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.orbit [data-orbit-icon] {
+  background: var(--bg);
+  color: var(--spark);
+  font-size: clamp(19px, 3vw, 30px);
+}
+.orbit button:is(:hover, :focus) {
+  color: var(--light);
+  box-shadow: 0 0 20px var(--glow);
+  z-index: 2;
+}
+.orbit-name {
+  left: 50%;
+  top: calc(100% + 20px);
+  color: var(--spark);
+  white-space: nowrap;
+}
+.orbit .orbit-toggle {
+  width: 48px;
+  height: 48px;
+  touch-action: manipulation;
+  background: var(--nav);
+  border: 1px solid var(--accent);
+  transition:
+    background 0.2s,
+    transform 0.2s,
+    border-color 0.2s;
+  position: absolute;
+  bottom: -42px;
+  right: 0;
+  color: var(--muted);
+}
+
+.orbit-toggle[data-paused="true"] {
+  background: var(--glow);
+}
+.orbit .orbit-toggle:is(:hover, :focus-visible) {
+  border-color: var(--light);
+  color: var(--ink);
+}
+.orbit-toggle:active {
+  transform: scale(0.93);
+}
+.orbit-tip {
+  position: absolute;
+  right: calc(100% + 8px);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  background: var(--nav);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 5px 10px;
+  color: var(--ink);
+  font-size: 14px;
+}
+.orbit-toggle:is(:hover, :focus-visible) .orbit-tip {
+  opacity: 1;
+}
+.orbit-toggle svg {
+  width: 18px;
+}
+@media (max-width: 1000px) {
+  .orbit {
+    aspect-ratio: 1.7;
+  }
+  .education,
+  .story,
+  .skill-row {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .study {
+    justify-content: start;
+    gap: 12%;
+  }
+  .about h1:before {
+    inset: -60% 30% -60% -6%;
+  }
+}
+@media (max-width: 767px) {
+  .study {
+    flex-direction: column;
+    gap: 16px;
+    padding-left: 22px;
+  }
+  .skill-row ul {
+    gap: 18px 20px;
+    font-size: 14px;
+  }
+  .skill-row svg {
+    font-size: 21px;
+  }
+  .orbit {
+    aspect-ratio: 1.55;
+    width: 92%;
+  }
+  .orbit [data-orbit-icon] {
+    width: 36px;
+    height: 36px;
+  }
+  .orbit .brand {
+    width: 15%;
+  }
+}
+@media (max-width: 480px) {
+  .orbit {
+    aspect-ratio: 1.5;
+    width: 90%;
+  }
+  .orbit [data-orbit-icon] {
+    width: 32px;
+    height: 32px;
+  }
+  .orbit .orbit-toggle {
+    right: -12px;
+    bottom: -50px;
+  }
+  .orbit-name {
+    font-size: 14px;
+  }
+}
+
+/* Reserve the middle path as clearance on small displays. */
+@container (max-width: 620px) {
+  .orbit [data-orbit-icon="1"] {
+    display: none;
+  }
+}
