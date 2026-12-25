@@ -23,7 +23,7 @@ export default function Scene() {
         camera={{ position: [0, 0, 6] }}
       >
         <ParticleField />
-        {profile.logo && <Monogram3D />}
+        {/* {profile.logo && <Monogram3D />} */}
       </Canvas>
     </div>
   );
