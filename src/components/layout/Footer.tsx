@@ -17,14 +17,14 @@ export default function Footer() {
             © {new Date().getFullYear()} {profile.name}
           </small>
         </div>
-        {profile.logo && (
+        {/* {profile.logo && (
           <div
             aria-hidden="true"
             id="footer-mark"
             onPointerMove={tilt}
             onPointerLeave={resetTilt}
           />
-        )}
+        )} */}
         <div className="flex gap-4">
           {(Object.keys(icons) as Social[]).map((name) => {
             const Icon = icons[name],
